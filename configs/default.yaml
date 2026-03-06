@@ -1,0 +1,49 @@
+experiment:
+  name: "femnist_fedper_dp_krum_adaptive"
+  seed: 42
+  rounds: 30
+  clients_per_round: 0.1
+  straggler_prob: 0.1
+
+dataset:
+  name: "flwrlabs/femnist"
+  num_clients: 50
+  group_size: 2
+  cache_dir: "../data/femnist/cache"
+  partitioner: "natural_id"
+  test_fraction: 0.15
+
+model:
+  type: "cnn"
+  learning_rate: 0.01
+  local_epochs: 3
+
+fedavg:
+  enabled: true
+
+personalization:
+  method: "fedper"
+  local_head_epochs: 2
+
+privacy:
+  enabled: true
+  clip_norm: 1.0
+  noise_multiplier: 1.0
+
+robustness:
+  attack:
+    enabled: false
+    type: "label_flip"
+    malicious_fraction: 0.1
+  defense:
+    enabled: false
+    type: "krum"
+
+adaptive_sampling:
+  enabled: false
+  budget_bytes_per_round: 1e6
+
+paths:
+  checkpoints: "./checkpoints"
+  metrics: "./metrics"
+  plots: "./plots"
